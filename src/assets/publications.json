@@ -1,5 +1,20 @@
 [
 	{
+		"key": "chi27c",
+		"date": "May 2027",
+		"type": "conference"
+	},
+	{
+		"key": "chi27b",
+		"date": "May 2027",
+		"type": "conference"
+	},
+	{
+		"key": "chi27a",
+		"date": "May 2027",
+		"type": "conference"
+	},
+	{
 		"key": "chi27_ws",
 		"date": "May 2027",
 		"type": "organizer",
