@@ -18,6 +18,7 @@ export class HomepageComponent implements OnInit {
 	publications;
   	phdStudents;
 	phdAlumni;
+	msStudents;
 
   constructor(private http:HttpClient, private pubs:ParsePublicationsService) {
 		this.setNews((news as any).default);
@@ -78,17 +79,16 @@ export class HomepageComponent implements OnInit {
   setStudents(students:[]) {
     this.phdStudents = students.filter((s) => {return s['type'] == "phd" && !s['alum']});
 	this.phdAlumni = students.filter((s) => {return s['type'] == "phd" && s['alum']});
-    this.phdStudents.sort((a, b) => {
+	this.msStudents = students.filter((s) => {return s['type'] == "ms" && !s['alum']});
+    this.phdStudents.sort(this.alphabetize);
+	this.msStudents.sort(this.alphabetize);
+	this.phdAlumni.sort(this.alphabetize);
+  }
+
+  alphabetize(a:any, b:any):number {
       //Sort by last name
       let aNames = a['name'].split(' ');
       let bNames = b['name'].split(' ');
       return aNames[aNames.length - 1].toLowerCase() < bNames[bNames.length - 1].toLowerCase()? -1 : 1;
-    });
-	this.phdAlumni.sort((a, b) => {
-		//Sort by last name
-		let aNames = a['name'].split(' ');
-		let bNames = b['name'].split(' ');
-		return aNames[aNames.length - 1].toLowerCase() < bNames[bNames.length - 1].toLowerCase()? -1 : 1;
-	  });
-  }
+    }
 }
